@@ -131,9 +131,8 @@ export default function NBAGuessPlayer() {
           return (
             <button key={player.id} onClick={() => handlePick(player.id)} disabled={isRevealed} className={glow}
               style={{ padding: '14px 10px', borderRadius: 16, border: `2px solid ${border}`, background: bg, cursor: isRevealed ? 'default' : 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, opacity: isRevealed && !isAnswer && !isChosen ? 0.45 : 1 }}>
-              <PlayerPhoto player={player} size={72} />
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 14, fontWeight: 900, color: '#fff', lineHeight: 1.2 }}>{player.name}</div>
+              <div style={{ textAlign: 'center', padding: '8px 4px' }}>
+                <div style={{ fontSize: 16, fontWeight: 900, color: '#fff', lineHeight: 1.3 }}>{player.name}</div>
               </div>
               {isRevealed && isAnswer && <div style={{ fontSize: 22 }}>✅</div>}
               {isRevealed && isWrong  && <div style={{ fontSize: 22 }}>❌</div>}
