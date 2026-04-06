@@ -93,8 +93,9 @@ export async function GET() {
           team:      TEAM_NAMES[abbr] ?? abbr,
           teamAbbr:  abbr,
           position:  pos as Position,
-          photoUrl:  `https://sleepercdn.com/content/nfl/players/thumb/${id}.jpg`,
-          rating:    rating(pos, s),
+          photoUrl:      `https://sleepercdn.com/content/nfl/players/thumb/${id}.jpg`,
+          rating:        rating(pos, s),
+          jerseyNumber:  typeof p.number === 'number' ? p.number : (p.number ? Number(p.number) : undefined),
           stats: {
             passingYards:   s.pass_yd  ? Math.round(s.pass_yd)  : undefined,
             passingTDs:     s.pass_td  !== undefined ? Math.round(s.pass_td)  : undefined,

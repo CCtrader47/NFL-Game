@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Emmitt's Gridiron Showdown 🏈",
-  description: "Emmitt's NFL player games!",
+  title: "Emmitt's All Star Showdown 🏆",
+  description: "Emmitt's NFL & NBA player games!",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
