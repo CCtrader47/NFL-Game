@@ -34,93 +34,144 @@ function GameCard({ href, icon, label, sub, bg, border, shadow, subColor }: type
 }
 
 export default function Home() {
+  // 20 yard-line rows for SVG hash marks
+  const hashRows = Array.from({ length: 20 }, (_, i) => i);
+
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'radial-gradient(ellipse at 50% 0%, #0d1929 0%, #060810 100%)',
+    <div style={{ position: 'relative', minHeight: '100vh', overflow: 'hidden',
       display: 'flex', flexDirection: 'column', alignItems: 'center',
-      padding: '28px 16px 48px', gap: 28,
-    }}>
+      padding: '28px 16px 48px', gap: 28 }}>
 
-      {/* Title */}
-      <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 52, lineHeight: 1, marginBottom: 6 }}>🏆</div>
-        <div style={{ fontSize: 'clamp(26px,6vw,48px)', fontWeight: 900, letterSpacing: '-1px', lineHeight: 1.1, color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}>
-          EMMITT'S
-          <span style={{ color: '#f5a623' }}> ALL STAR</span>
-        </div>
-        <div style={{ fontSize: 'clamp(26px,6vw,48px)', fontWeight: 900, letterSpacing: '-1px', color: '#fff' }}>
-          SHOWDOWN
-        </div>
-        <div style={{ fontSize: 16, color: '#94a3b8', marginTop: 8, fontWeight: 700 }}>Pick a game! 🏈🏀</div>
+      {/* ═══════════════════════════════════════════
+          BACKGROUND LAYER — fixed, behind everything
+          ═══════════════════════════════════════════ */}
+
+      {/* Left half — Football field: alternating mow strips + yard lines */}
+      <div style={{
+        position: 'fixed', top: 0, left: 0, bottom: 0, width: '50%', zIndex: 0,
+        background: `
+          repeating-linear-gradient(
+            180deg,
+            rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1.5px,
+            transparent 1.5px, transparent 52px
+          ),
+          repeating-linear-gradient(
+            180deg,
+            #1e7028 0px, #1e7028 26px,
+            #196022 26px, #196022 52px
+          )
+        `,
+      }} />
+      {/* Hash marks overlay on field */}
+      <div style={{ position: 'fixed', top: 0, left: 0, bottom: 0, width: '50%', zIndex: 0, pointerEvents: 'none' }}>
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          {hashRows.map(i => {
+            const y = 62 + i * 52;
+            return (
+              <g key={i}>
+                <line x1="28%" y1={y} x2="28%" y2={y + 10} stroke="white" strokeWidth="2" strokeOpacity="0.22"/>
+                <line x1="72%" y1={y} x2="72%" y2={y + 10} stroke="white" strokeWidth="2" strokeOpacity="0.22"/>
+              </g>
+            );
+          })}
+        </svg>
       </div>
+      {/* Field edge vignettes */}
+      <div style={{
+        position: 'fixed', top: 0, left: 0, bottom: 0, width: '50%', zIndex: 0,
+        background: 'linear-gradient(90deg, rgba(0,0,0,0.55) 0%, transparent 25%, transparent 70%, rgba(0,0,0,0.3) 100%)',
+      }} />
 
-      {/* Two-column game grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, width: '100%', maxWidth: 880 }}>
+      {/* Right half — Basketball court: hardwood planks */}
+      <div style={{
+        position: 'fixed', top: 0, right: 0, bottom: 0, width: '50%', zIndex: 0,
+        background: `
+          repeating-linear-gradient(
+            90deg,
+            transparent 0px, transparent 22px,
+            rgba(0,0,0,0.11) 22px, rgba(0,0,0,0.11) 23px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            #c8813c 0px, #c8813c 11px,
+            #bf7834 11px, #bf7834 23px
+          )
+        `,
+      }} />
+      {/* Horizontal seam lines between plank rows */}
+      <div style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: '50%', zIndex: 0, pointerEvents: 'none' }}>
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          {hashRows.map(i => {
+            const y = 48 + i * 68;
+            return <line key={i} x1="0" y1={y} x2="100%" y2={y} stroke="rgba(0,0,0,0.12)" strokeWidth="1"/>;
+          })}
+          {/* Three-point arc (bottom area) */}
+          <path d="M 12% 105% A 42% 55% 0 0 1 88% 105%" stroke="rgba(255,255,255,0.2)" strokeWidth="3" fill="none"/>
+          {/* Lane lines */}
+          <line x1="28%" y1="60%" x2="28%" y2="105%" stroke="rgba(255,255,255,0.15)" strokeWidth="2"/>
+          <line x1="72%" y1="60%" x2="72%" y2="105%" stroke="rgba(255,255,255,0.15)" strokeWidth="2"/>
+          {/* Free throw circle */}
+          <ellipse cx="50%" cy="63%" rx="14%" ry="8%" stroke="rgba(255,255,255,0.15)" strokeWidth="2" fill="none"/>
+          {/* Center circle top */}
+          <ellipse cx="50%" cy="8%" rx="11%" ry="6%" stroke="rgba(255,255,255,0.12)" strokeWidth="2" fill="none"/>
+        </svg>
+      </div>
+      {/* Court edge vignettes */}
+      <div style={{
+        position: 'fixed', top: 0, right: 0, bottom: 0, width: '50%', zIndex: 0,
+        background: 'linear-gradient(90deg, rgba(0,0,0,0.3) 0%, transparent 25%, transparent 70%, rgba(0,0,0,0.55) 100%)',
+      }} />
 
-        {/* ── NFL Column — Football Field ── */}
-        <div style={{
-          position: 'relative',
-          borderRadius: 28,
-          overflow: 'hidden',
-          border: '2px solid rgba(74,222,128,0.2)',
-          boxShadow: '0 16px 56px rgba(0,0,0,0.75)',
-        }}>
-          {/* Alternating mow-stripe turf + yard lines */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: `
-              repeating-linear-gradient(
-                180deg,
-                rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1.5px,
-                transparent 1.5px, transparent 52px
-              ),
-              repeating-linear-gradient(
-                180deg,
-                #1e7028 0px, #1e7028 26px,
-                #196022 26px, #196022 52px
-              )
-            `,
-          }} />
-          {/* Dark vignette at edges */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.5) 100%)',
-          }} />
-          {/* Hash marks (left + right, mid-row) */}
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.22 }}>
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              {/* Left hash marks at every 52px row, 28% in from left */}
-              {[78, 130, 182, 234, 286, 338, 390, 442].map(y => (
-                <line key={`lh${y}`} x1="28%" y1={y} x2="28%" y2={y + 10} stroke="white" strokeWidth="2"/>
-              ))}
-              {/* Right hash marks at 72% */}
-              {[78, 130, 182, 234, 286, 338, 390, 442].map(y => (
-                <line key={`rh${y}`} x1="72%" y1={y} x2="72%" y2={y + 10} stroke="white" strokeWidth="2"/>
-              ))}
-            </svg>
+      {/* Subtle warm sheen over court */}
+      <div style={{
+        position: 'fixed', top: 0, right: 0, bottom: 0, width: '50%', zIndex: 0,
+        background: 'linear-gradient(180deg, rgba(255,180,80,0.07) 0%, transparent 50%, rgba(0,0,0,0.15) 100%)',
+      }} />
+
+      {/* Center divider line */}
+      <div style={{
+        position: 'fixed', top: 0, bottom: 0, left: '50%', width: 3,
+        transform: 'translateX(-50%)', zIndex: 1,
+        background: 'linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.35) 10%, rgba(255,255,255,0.35) 90%, transparent 100%)',
+      }} />
+
+      {/* Top dark gradient for title readability */}
+      <div style={{
+        position: 'fixed', top: 0, left: 0, right: 0, height: 220, zIndex: 1,
+        background: 'linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 60%, transparent 100%)',
+        pointerEvents: 'none',
+      }} />
+
+      {/* ═══════════════════════════════════════════
+          CONTENT LAYER
+          ═══════════════════════════════════════════ */}
+      <div style={{ position: 'relative', zIndex: 2, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 }}>
+
+        {/* Title */}
+        <div style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: 52, lineHeight: 1, marginBottom: 6 }}>🏆</div>
+          <div style={{ fontSize: 'clamp(26px,6vw,48px)', fontWeight: 900, letterSpacing: '-1px', lineHeight: 1.1, color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}>
+            EMMITT'S
+            <span style={{ color: '#f5a623' }}> ALL STAR</span>
           </div>
-          {/* Field goal posts — top right, decorative */}
-          <div style={{ position: 'absolute', top: 10, right: 14, opacity: 0.14, pointerEvents: 'none', width: 48, height: 68 }}>
-            <svg viewBox="0 0 48 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="24" y1="68" x2="24" y2="34" stroke="white" strokeWidth="4" strokeLinecap="round"/>
-              <line x1="24" y1="34" x2="4"  y2="34" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-              <line x1="24" y1="34" x2="44" y2="34" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-              <line x1="4"  y1="34" x2="4"  y2="2"  stroke="white" strokeWidth="3" strokeLinecap="round"/>
-              <line x1="44" y1="34" x2="44" y2="2"  stroke="white" strokeWidth="3" strokeLinecap="round"/>
-            </svg>
+          <div style={{ fontSize: 'clamp(26px,6vw,48px)', fontWeight: 900, letterSpacing: '-1px', color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}>
+            SHOWDOWN
           </div>
+          <div style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)', marginTop: 8, fontWeight: 700, textShadow: '0 1px 8px rgba(0,0,0,0.7)' }}>Pick a game! 🏈🏀</div>
+        </div>
 
-          {/* Content layer */}
-          <div style={{ position: 'relative', padding: '20px 14px 24px', display: 'flex', flexDirection: 'column', gap: 11 }}>
-            {/* Header pill */}
+        {/* Two-column grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, width: '100%', maxWidth: 880 }}>
+
+          {/* NFL column */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
             <div style={{
               display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4,
-              background: 'rgba(0,0,0,0.45)',
+              background: 'rgba(0,0,0,0.5)',
               borderRadius: 14, padding: '10px 14px',
-              border: '1px solid rgba(255,255,255,0.1)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.12)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
             }}>
               <span style={{ fontSize: 26 }}>🏈</span>
               <div>
@@ -130,83 +181,16 @@ export default function Home() {
             </div>
             {NFL_GAMES.map(g => <GameCard key={g.href} {...g} />)}
           </div>
-        </div>
 
-        {/* ── NBA Column — Hardwood Court ── */}
-        <div style={{
-          position: 'relative',
-          borderRadius: 28,
-          overflow: 'hidden',
-          border: '2px solid rgba(245,166,35,0.22)',
-          boxShadow: '0 16px 56px rgba(0,0,0,0.75)',
-        }}>
-          {/* Hardwood floor: warm base + vertical plank lines */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: `
-              repeating-linear-gradient(
-                90deg,
-                transparent 0px, transparent 22px,
-                rgba(0,0,0,0.1) 22px, rgba(0,0,0,0.1) 23px
-              ),
-              repeating-linear-gradient(
-                90deg,
-                #c8813c 0px, #c8813c 11px,
-                #bf7834 11px, #bf7834 23px
-              )
-            `,
-          }} />
-          {/* Subtle lengthwise sheen */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'linear-gradient(180deg, rgba(255,200,100,0.08) 0%, transparent 40%, rgba(0,0,0,0.18) 100%)',
-          }} />
-          {/* Dark vignette at edges */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.5) 100%)',
-          }} />
-          {/* Three-point arc + key — bottom decoration */}
-          <div style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)', opacity: 0.16, pointerEvents: 'none', width: 170, height: 96 }}>
-            <svg viewBox="0 0 170 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 9 96 A 76 76 0 0 1 161 96" stroke="white" strokeWidth="2.5"/>
-              <line x1="9"   y1="0" x2="9"   y2="96" stroke="white" strokeWidth="2"/>
-              <line x1="161" y1="0" x2="161" y2="96" stroke="white" strokeWidth="2"/>
-              {/* Free throw lane lines */}
-              <line x1="52"  y1="0" x2="52"  y2="96" stroke="white" strokeWidth="1.5"/>
-              <line x1="118" y1="0" x2="118" y2="96" stroke="white" strokeWidth="1.5"/>
-              {/* Free throw circle (partial) */}
-              <path d="M 52 40 A 33 33 0 0 1 118 40" stroke="white" strokeWidth="1.5"/>
-            </svg>
-          </div>
-          {/* Basketball hoop — top right, decorative */}
-          <div style={{ position: 'absolute', top: 10, right: 14, opacity: 0.15, pointerEvents: 'none', width: 48, height: 56 }}>
-            <svg viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Backboard */}
-              <rect x="4" y="2" width="40" height="20" rx="2" stroke="white" strokeWidth="2"/>
-              {/* Rim */}
-              <ellipse cx="24" cy="30" rx="14" ry="4" stroke="white" strokeWidth="2"/>
-              {/* Net lines */}
-              <line x1="14" y1="32" x2="18" y2="54" stroke="white" strokeWidth="1.5"/>
-              <line x1="24" y1="34" x2="24" y2="55" stroke="white" strokeWidth="1.5"/>
-              <line x1="34" y1="32" x2="30" y2="54" stroke="white" strokeWidth="1.5"/>
-              <line x1="18" y1="32" x2="18" y2="54" stroke="white" strokeWidth="1" strokeOpacity="0.6"/>
-              <line x1="30" y1="32" x2="30" y2="54" stroke="white" strokeWidth="1" strokeOpacity="0.6"/>
-              <line x1="14" y1="38" x2="34" y2="38" stroke="white" strokeWidth="1" strokeOpacity="0.5"/>
-              <line x1="15" y1="46" x2="33" y2="46" stroke="white" strokeWidth="1" strokeOpacity="0.5"/>
-            </svg>
-          </div>
-
-          {/* Content layer */}
-          <div style={{ position: 'relative', padding: '20px 14px 24px', display: 'flex', flexDirection: 'column', gap: 11 }}>
-            {/* Header pill */}
+          {/* NBA column */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
             <div style={{
               display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4,
-              background: 'rgba(0,0,0,0.42)',
+              background: 'rgba(0,0,0,0.5)',
               borderRadius: 14, padding: '10px 14px',
-              border: '1px solid rgba(255,255,255,0.1)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.12)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
             }}>
               <span style={{ fontSize: 26 }}>🏀</span>
               <div>
@@ -216,8 +200,8 @@ export default function Home() {
             </div>
             {NBA_GAMES.map(g => <GameCard key={g.href} {...g} />)}
           </div>
-        </div>
 
+        </div>
       </div>
     </div>
   );
