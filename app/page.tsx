@@ -27,11 +27,11 @@ export default function Home() {
             textShadow: '0 2px 20px rgba(0,0,0,0.5)',
           }}
         >
-          NFL PLAYER
-          <span style={{ color: '#f5a623' }}> GAMES</span>
+          EMMITT'S
+          <span style={{ color: '#f5a623' }}> GRIDIRON SHOWDOWN</span>
         </div>
         <div style={{ fontSize: 20, color: '#94a3b8', marginTop: 8, fontWeight: 700 }}>
-          Pick a game to play!
+          Pick a game, Emmitt! 🏆
         </div>
       </div>
 
