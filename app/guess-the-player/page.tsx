@@ -254,7 +254,6 @@ export default function GuessThePlayer() {
               <PlayerPhoto player={player} size={72} />
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: 14, fontWeight: 900, color: '#fff', lineHeight: 1.2 }}>{player.name}</div>
-                <div style={{ fontSize: 12, color: '#64748b', fontWeight: 600, marginTop: 2 }}>{player.teamAbbr}</div>
               </div>
               {isRevealed && isAnswer && <div style={{ fontSize: 22 }}>✅</div>}
               {isRevealed && isWrong  && <div style={{ fontSize: 22 }}>❌</div>}

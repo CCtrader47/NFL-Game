@@ -116,7 +116,7 @@ export default function Home() {
       </div>
 
       <div style={{ fontSize: 13, color: '#475569', fontWeight: 600 }}>
-        2024 NFL Season Stats
+        2025 NFL Season Stats
       </div>
     </div>
   );
