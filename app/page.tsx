@@ -1,65 +1,123 @@
-import Image from "next/image";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div
+      style={{
+        minHeight: '100vh',
+        background: 'linear-gradient(160deg, #0a0e1a 0%, #01204e 60%, #0a0e1a 100%)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '32px 20px',
+        gap: 40,
+      }}
+    >
+      {/* Logo */}
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 72, lineHeight: 1, marginBottom: 8 }}>🏈</div>
+        <div
+          style={{
+            fontSize: 'clamp(36px, 8vw, 64px)',
+            fontWeight: 900,
+            letterSpacing: '-1px',
+            lineHeight: 1.1,
+            color: '#fff',
+            textShadow: '0 2px 20px rgba(0,0,0,0.5)',
+          }}
+        >
+          NFL PLAYER
+          <span style={{ color: '#f5a623' }}> GAMES</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div style={{ fontSize: 20, color: '#94a3b8', marginTop: 8, fontWeight: 700 }}>
+          Pick a game to play!
         </div>
-      </main>
+      </div>
+
+      {/* Game cards */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 20,
+          width: '100%',
+          maxWidth: 480,
+        }}
+      >
+        <Link href="/whos-better" style={{ textDecoration: 'none' }}>
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #1e3a5f, #2563eb)',
+              borderRadius: 24,
+              padding: '28px 32px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 20,
+              border: '2px solid rgba(37,99,235,0.6)',
+              boxShadow: '0 8px 32px rgba(37,99,235,0.3)',
+              cursor: 'pointer',
+              transition: 'transform 0.15s ease',
+              WebkitTapHighlightColor: 'transparent',
+            }}
+          >
+            <div style={{ fontSize: 52, flexShrink: 0 }}>⚡</div>
+            <div>
+              <div
+                style={{
+                  fontSize: 26,
+                  fontWeight: 900,
+                  color: '#fff',
+                  letterSpacing: '-0.5px',
+                }}
+              >
+                WHO'S BETTER?
+              </div>
+              <div style={{ fontSize: 15, color: '#93c5fd', marginTop: 4, fontWeight: 600 }}>
+                Compare two players and pick the best one!
+              </div>
+            </div>
+          </div>
+        </Link>
+
+        <Link href="/guess-the-player" style={{ textDecoration: 'none' }}>
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #3b1a1a, #b91c1c)',
+              borderRadius: 24,
+              padding: '28px 32px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 20,
+              border: '2px solid rgba(185,28,28,0.6)',
+              boxShadow: '0 8px 32px rgba(185,28,28,0.3)',
+              cursor: 'pointer',
+              WebkitTapHighlightColor: 'transparent',
+            }}
+          >
+            <div style={{ fontSize: 52, flexShrink: 0 }}>🔍</div>
+            <div>
+              <div
+                style={{
+                  fontSize: 26,
+                  fontWeight: 900,
+                  color: '#fff',
+                  letterSpacing: '-0.5px',
+                }}
+              >
+                GUESS THE PLAYER
+              </div>
+              <div style={{ fontSize: 15, color: '#fca5a5', marginTop: 4, fontWeight: 600 }}>
+                Read the stats and figure out who it is!
+              </div>
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      <div style={{ fontSize: 13, color: '#475569', fontWeight: 600 }}>
+        2024 NFL Season Stats
+      </div>
     </div>
   );
 }
